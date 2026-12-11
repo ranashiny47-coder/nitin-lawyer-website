@@ -7,6 +7,7 @@ app = Flask(__name__, template_folder="templates")
 def home():
     return render_template("index.html")
 
+
 @app.route("/sitemap.xml")
 def sitemap():
     xml = """<?xml version="1.0" encoding="UTF-8"?>
@@ -18,6 +19,17 @@ def sitemap():
     </url>
 </urlset>"""
     return Response(xml, mimetype="application/xml")
+
+
+@app.route("/robots.txt")
+def robots():
+    content = """User-agent: *
+Allow: /
+
+Sitemap: https://advocate-nitin-dhanderwal.onrender.com/sitemap.xml
+"""
+    return Response(content, mimetype="text/plain")
+
 
 if __name__ == "__main__":
     app.run(debug=True)
